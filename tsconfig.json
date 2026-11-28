@@ -18,6 +18,7 @@
   "include": [
     "resources/js/**/*.ts",
     "resources/js/**/*.vue",
+    "resources/types/**/*.ts",
     "tests/js/**/*.ts",
     "vite.config.ts"
   ],
