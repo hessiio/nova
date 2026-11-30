@@ -17,7 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             CategorySeeder::class,
-            ProductSeeder::class
+            ProductSeeder::class,
+            CouponSeeder::class
         ]);
+
+        // A demo shopper for local development
+        User::firstOrCreate(['email' => 'test@example.com'], ['name' => 'Test User', 'password' => 'password']);
     }
 }
