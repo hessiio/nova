@@ -94,3 +94,163 @@
     }
   }
 }
+
+/* ==========================================================================
+   Components: layout, buttons, forms, panels
+   ========================================================================== */
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-container px-5;
+  }
+
+  .skip-link {
+    @apply absolute left-3 -top-16 z-[200] rounded-lg bg-brand px-4 py-2.5 text-white;
+    transition: top 0.2s var(--ease);
+  }
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent px-5 py-[11px] text-[.94rem] font-semibold;
+    transition:
+      transform 0.15s var(--ease),
+      background-color 0.18s var(--ease),
+      box-shadow 0.18s var(--ease),
+      border-color 0.18s var(--ease),
+      opacity 0.18s;
+    will-change: transform;
+  }
+  .btn:active {
+    transform: scale(0.975);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-45;
+    transform: none;
+  }
+  .btn-primary {
+    @apply bg-brand text-white;
+    box-shadow: 0 6px 16px -6px
+      color-mix(in srgb, var(--brand) 65%, transparent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--brand-strong);
+    box-shadow: 0 10px 22px -8px
+      color-mix(in srgb, var(--brand) 70%, transparent);
+  }
+  .btn-ghost {
+    @apply border-line bg-transparent text-ink;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    @apply bg-soft;
+    border-color: color-mix(in srgb, var(--text) 20%, transparent);
+  }
+  .btn-dark {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .btn-dark:hover:not(:disabled) {
+    opacity: 0.88;
+  }
+  .btn-danger {
+    @apply bg-danger text-white;
+  }
+  .btn-danger:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  .btn-lg {
+    @apply px-7 py-3.5 text-base;
+  }
+  .btn-sm {
+    @apply px-3.5 py-2 text-[.85rem];
+  }
+  .btn-block {
+    @apply w-full;
+  }
+
+  .icon-btn {
+    @apply relative grid h-[42px] w-[42px] place-items-center rounded-full text-ink;
+    transition:
+      background-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+  .icon-btn:hover {
+    @apply bg-soft;
+  }
+
+  .link-btn {
+    @apply text-[.78rem] text-muted underline underline-offset-[3px];
+  }
+  .link-btn:hover {
+    @apply text-danger;
+  }
+
+  /* ---- Forms ---- */
+  .field {
+    @apply mb-4 flex flex-col gap-[7px];
+  }
+  .field > label {
+    @apply text-[.84rem] font-semibold;
+  }
+  .input,
+  .select-full {
+    @apply w-full rounded-[11px] border border-line bg-surface px-3.5 py-3 text-[.94rem] text-ink;
+    transition:
+      border-color 0.18s,
+      box-shadow 0.18s;
+  }
+  .input::placeholder {
+    @apply text-muted;
+  }
+  .input:focus,
+  .select-full:focus {
+    @apply border-brand outline-none ring-0;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+  }
+  .field.invalid .input,
+  .field.invalid .select-full {
+    @apply border-danger;
+  }
+  .field-error {
+    @apply text-[.78rem] text-danger;
+  }
+
+  .select {
+    @apply cursor-pointer appearance-none rounded-[10px] border border-line bg-surface py-[9px] pl-3.5 pr-[34px] text-[.88rem] font-semibold text-ink;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2369707e' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+
+  /* ---- Surfaces ---- */
+  .panel {
+    @apply rounded-nova border border-line bg-surface p-[26px];
+  }
+  .panel + .panel {
+    @apply mt-5;
+  }
+  .panel h2 {
+    @apply mb-[18px] flex items-center gap-2.5 text-[1.05rem];
+  }
+
+  .page-head {
+    @apply pb-2 pt-11;
+  }
+  .page-head h1 {
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  }
+  .page-head p {
+    @apply mt-2 text-muted;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center gap-3.5 px-6 py-16 text-center text-muted;
+  }
+  .empty-state .ico {
+    @apply text-5xl opacity-50;
+  }
+  .empty-state h3 {
+    @apply text-[1.1rem] text-ink;
+  }
+}
