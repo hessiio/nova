@@ -254,3 +254,13 @@
     @apply text-[1.1rem] text-ink;
   }
 }
+
+/* ==========================================================================
+   Components: brand
+   ========================================================================== */
+@layer components {
+  .logo-mark {
+    @apply grid h-7 w-7 place-items-center rounded-[9px] text-[.85rem] font-extrabold text-white;
+    background: linear-gradient(135deg, var(--brand), #8b5cf6);
+  }
+}

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 defineProps<{
-  value?: string;
+    value?: string;
 }>();
 </script>
 
 <template>
-  <label class="block text-sm font-medium text-gray-700">
-    <span v-if="value">{{ value }}</span>
-    <span v-else><slot /></span>
-  </label>
+    <label class="mb-1.5 block text-[.84rem] font-semibold text-ink">
+        <span v-if="value">{{ value }}</span>
+        <span v-else><slot /></span>
+    </label>
 </template>
