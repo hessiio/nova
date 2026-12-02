@@ -3,6 +3,7 @@
  * Inertia shared props (HandleInertiaRequests), the API resources and the
  * Cart::summary() payload. Money is always integer cents.
  */
+export type ToastType = "success" | "error";
 
 export interface User {
   id: number;
@@ -14,4 +15,8 @@ export interface User {
 /** Props shared with every page by HandleInertiaRequests::share(). */
 export interface SharedProps {
   auth: { user: User };
+  flash: {
+    toast: string | null;
+    toast_type: ToastType;
+  };
 }

@@ -34,6 +34,10 @@ class HandleInertiaRequests extends Middleware
       'auth' => [
         'user' => $request->user(),
       ],
+      'flash' => fn(): array => [
+        'toast' => $request->session()->get('toast'),
+        'toast_type' => $request->session()->get('toast_type', 'success')
+      ]
     ];
   }
 }

@@ -264,3 +264,34 @@
     background: linear-gradient(135deg, var(--brand), #8b5cf6);
   }
 }
+
+/* ==========================================================================
+   Components: site chrome
+   ========================================================================== */
+
+@layer components {
+  .site-header {
+    @apply sticky top-0 z-50 border-b border-line;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+
+  .nav-link {
+    @apply rounded-full px-3.5 py-2 text-[.92rem] font-semibold text-muted;
+    transition:
+      color 0.18s,
+      background-color 0.18s;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    @apply bg-soft text-ink;
+  }
+
+  .toast {
+    @apply pointer-events-auto flex items-center gap-[11px] rounded-[13px] px-[18px] py-[13px] text-[.88rem] font-semibold shadow-nova-lg;
+    background: var(--text);
+    color: var(--bg);
+  }
+}
