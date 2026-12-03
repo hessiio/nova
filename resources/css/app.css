@@ -295,3 +295,91 @@
     color: var(--bg);
   }
 }
+
+/* ==========================================================================
+   Components: catalog
+   ========================================================================== */
+@layer components {
+  /* Soft two-tone gradient tinted by the --h (hue) custom property of the element. */
+  .tint {
+    background: linear-gradient(
+      150deg,
+      hsl(var(--h) 85% 93%),
+      hsl(calc(var(--h) + 45) 80% 87%)
+    );
+  }
+  [data-theme="dark"] .tint {
+    background: linear-gradient(
+      150deg,
+      hsl(var(--h) 45% 20%),
+      hsl(calc(var(--h) + 45) 45% 14%)
+    );
+  }
+
+  .grid-products {
+    @apply grid gap-[22px];
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  @media (max-width: 640px) {
+    .grid-products {
+      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+  }
+
+  .card {
+    @apply flex flex-col overflow-hidden rounded-nova border border-line bg-surface;
+    transition:
+      transform 0.22s var(--ease),
+      box-shadow 0.22s var(--ease),
+      border-color 0.22s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .card-media {
+    @apply relative grid aspect-[4/3] place-items-center overflow-hidden;
+  }
+  .card-emoji {
+    font-size: 3.6rem;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.14));
+    transition: transform 0.3s var(--ease);
+  }
+  .card:hover .card-emoji {
+    transform: scale(1.09) rotate(-3deg);
+  }
+  @media (max-width: 640px) {
+    .card-emoji {
+      font-size: 2.6rem;
+    }
+  }
+
+  .badge {
+    @apply absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[.72rem] font-bold tracking-[.02em];
+    background: var(--text);
+    color: var(--bg);
+  }
+  .badge-sale {
+    background: #dc2626;
+    color: #fff;
+  }
+  .badge-out {
+    background: #374151;
+    color: #fff;
+    left: auto;
+    right: 12px;
+  }
+
+  .pill {
+    @apply rounded-full border border-line bg-transparent px-3.5 py-[7px] text-[.83rem] font-semibold text-muted;
+    transition: all 0.18s var(--ease);
+  }
+  .pill:hover {
+    @apply border-brand text-brand;
+  }
+  .pill.active {
+    @apply border-brand bg-brand text-white;
+  }
+}

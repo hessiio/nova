@@ -20,3 +20,28 @@ export interface SharedProps {
     toast_type: ToastType;
   };
 }
+
+/** Category as shown in the header/footer navigation. */
+export interface NavCategory {
+  slug: string;
+  name: string;
+}
+
+export interface Product {
+  id: number;
+  slug: string;
+  name: string;
+  description: string;
+  features: string[];
+  emoji: string;
+  images: string[];
+  hue: number;
+  price_cents: number;
+  compare_at_cents: number | null;
+  rating: number;
+  reviews_count: number;
+  stock: number;
+  in_stock: boolean;
+  discount_percent: number | null;
+  category: NavCategory;
+}
