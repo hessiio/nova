@@ -15,6 +15,10 @@ export interface User {
 /** Props shared with every page by HandleInertiaRequests::share(). */
 export interface SharedProps {
   auth: { user: User };
+  store: {
+    freeShippingThreshold: number;
+    taxRate: number;
+  };
   flash: {
     toast: string | null;
     toast_type: ToastType;
@@ -44,4 +48,19 @@ export interface Product {
   in_stock: boolean;
   discount_percent: number | null;
   category: NavCategory;
+}
+
+export type ProductSort =
+  | "featured"
+  | "new"
+  | "price-asc"
+  | "price-desc"
+  | "rating";
+
+export interface ProductFilters {
+  category: string;
+  q: string;
+  max: number;
+  rating: boolean;
+  sort: ProductSort;
 }

@@ -37,6 +37,10 @@ class HandleInertiaRequests extends Middleware
       'flash' => fn(): array => [
         'toast' => $request->session()->get('toast'),
         'toast_type' => $request->session()->get('toast_type', 'success')
+      ],
+      'store' => [
+        'freeShippingThreshold' => (int) config('store.freeShippingThreshold'),
+        'taxRate' => (float) config('store.taxRate')
       ]
     ];
   }
