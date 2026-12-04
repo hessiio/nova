@@ -15,6 +15,7 @@ export interface User {
 /** Props shared with every page by HandleInertiaRequests::share(). */
 export interface SharedProps {
   auth: { user: User };
+  navCategories: NavCategory[];
   store: {
     freeShippingThreshold: number;
     taxRate: number;

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -34,6 +35,10 @@ class HandleInertiaRequests extends Middleware
       'auth' => [
         'user' => $request->user(),
       ],
+      // Categories for header navigation and footer links.
+      'navCategories' => fn() => Category::query()
+        ->orderBy('position')
+        ->get(['slug', 'name']),
       'flash' => fn(): array => [
         'toast' => $request->session()->get('toast'),
         'toast_type' => $request->session()->get('toast_type', 'success')

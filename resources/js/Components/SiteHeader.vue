@@ -3,7 +3,7 @@ import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import Dropdown from "@/Components/Dropdown.vue";
 import DropdownLink from "@/Components/DropdownLink.vue";
 import { useTheme } from "@/composables/useTheme";
-import { Link, usePage } from "@inertiajs/vue3";
+import { Link, router, usePage } from "@inertiajs/vue3";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const page = usePage();
@@ -11,9 +11,33 @@ const { theme, toggle } = useTheme();
 const menu = ref(false);
 
 const user = computed(() => page.props.auth.user);
+const activeCategory = computed(() =>
+  new URLSearchParams(page.url.split("?")[1] ?? "").get("category"),
+);
+const onShop = computed(
+  () => page.url.split("?")[0] === new URL(route("products.index")).pathname,
+);
 const links = computed(() => [
   { label: "Home", href: route("home"), active: route().current("home") },
+  {
+    label: "Shop",
+    href: route("products.index"),
+    active: route().current("products.*") && !activeCategory.value,
+  },
+  ...page.props.navCategories.slice(0, 2).map((category) => ({
+    label: category.name,
+    href: route("products.index", { category: category.slug }),
+    active: onShop.value && activeCategory.value === category.slug,
+  })),
 ]);
+
+const search = ref(
+  new URLSearchParams(page.url.split("?")[1] ?? "").get("q") ?? "",
+);
+
+function submitSearch() {
+  router.get(route("products.index"), search.value ? { q: search.value } : {});
+}
 
 const closeOnEscape = (event: KeyboardEvent) => {
   if (event.key === "Escape") menu.value = false;
@@ -44,6 +68,32 @@ onUnmounted(() => document.removeEventListener("keydown", closeOnEscape));
       </nav>
 
       <div class="ml-auto flex items-center gap-1">
+        <form
+          role="search"
+          class="mr-1 hidden h-[42px] w-[250px] items-center gap-2 rounded-full border border-transparent bg-soft pl-3.5 pr-2 transition focus-within:border-brand focus-within:bg-surface min-[900px]:flex"
+          @submit.prevent="submitSearch"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            class="flex-none text-muted"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            v-model="search"
+            type="search"
+            placeholder="Search products…"
+            aria-label="Search products"
+            class="w-full border-0 bg-transparent p-0 text-[.9rem] placeholder:text-muted focus:outline-none focus:ring-0"
+          />
+        </form>
         <button
           type="button"
           class="icon-btn"
