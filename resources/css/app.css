@@ -383,3 +383,18 @@
     @apply border-brand bg-brand text-white;
   }
 }
+
+@layer components {
+  .filters {
+    @apply flex flex-col gap-6 rounded-nova border border-line bg-surface p-[22px];
+  }
+  @media (min-width: 900px) {
+    .filters {
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+  }
+  .filter-title {
+    @apply mb-3 text-[.76rem] font-extrabold uppercase tracking-[.09em] text-muted;
+  }
+}
