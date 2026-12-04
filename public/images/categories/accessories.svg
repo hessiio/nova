@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Accessories</title>
+  <desc id="desc">A filled indigo crossbody bag with a violet strap and pink clasp.</desc>
+  <defs>
+    <linearGradient id="bag" x1="27" y1="45" x2="100" y2="113" gradientUnits="userSpaceOnUse"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+    <linearGradient id="flap" x1="36" y1="52" x2="93" y2="83" gradientUnits="userSpaceOnUse"><stop stop-color="#A5B4FC"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient>
+    <linearGradient id="strap" x1="34" y1="20" x2="96" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
+  </defs>
+  <circle cx="103" cy="28" r="7" fill="#FBCFE8"/>
+  <path d="M39 58V48c0-16 10-27 25-27s25 11 25 27v10" fill="none" stroke="url(#strap)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M32 53h64l6 47a10 10 0 0 1-10 11H36a10 10 0 0 1-10-11l6-47Z" fill="url(#bag)"/>
+  <path d="M32 54c9 12 21 18 32 18s23-6 32-18l2 18c-10 9-21 13-34 13S40 81 30 72l2-18Z" fill="url(#flap)"/>
+  <path d="M56 77h16v16H56z" rx="4" fill="#4338CA"/>
+  <rect x="59" y="80" width="10" height="10" rx="3" fill="#F9A8D4"/>
+  <path d="m94 90 8 7-8 9-7-8 7-8Z" fill="#EC4899"/>
+  <circle cx="94" cy="94" r="2" fill="#FFF"/>
+  <path d="M43 99c6 4 12 6 21 6" fill="none" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</svg>

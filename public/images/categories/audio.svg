@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Audio</title>
+  <desc id="desc">Filled over-ear headphones with violet ear cushions and pink sound accents.</desc>
+  <defs>
+    <linearGradient id="band" x1="26" y1="26" x2="103" y2="74" gradientUnits="userSpaceOnUse"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+    <linearGradient id="cups" x1="24" y1="60" x2="104" y2="107" gradientUnits="userSpaceOnUse"><stop stop-color="#7C3AED"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+  </defs>
+  <circle cx="25" cy="27" r="7" fill="#FBCFE8"/>
+  <path d="M24 69V60a40 40 0 0 1 80 0v9h-12v-9a28 28 0 0 0-56 0v9H24Z" fill="url(#band)"/>
+  <rect x="17" y="58" width="34" height="49" rx="15" fill="url(#cups)"/>
+  <rect x="77" y="58" width="34" height="49" rx="15" fill="url(#cups)"/>
+  <rect x="24" y="65" width="20" height="35" rx="10" fill="#C4B5FD"/>
+  <rect x="84" y="65" width="20" height="35" rx="10" fill="#C4B5FD"/>
+  <rect x="30" y="72" width="8" height="21" rx="4" fill="#8B5CF6"/>
+  <rect x="90" y="72" width="8" height="21" rx="4" fill="#8B5CF6"/>
+  <path d="M113 53c5 7 5 15 0 22M119 47c9 11 9 23 0 34" fill="none" stroke="#EC4899" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="28" r="4" fill="#A5B4FC"/>
+</svg>

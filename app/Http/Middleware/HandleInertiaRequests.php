@@ -44,8 +44,8 @@ class HandleInertiaRequests extends Middleware
         'toast_type' => $request->session()->get('toast_type', 'success')
       ],
       'store' => [
-        'freeShippingThreshold' => (int) config('store.freeShippingThreshold'),
-        'taxRate' => (float) config('store.taxRate')
+        'freeShippingThreshold' => (int) config('store.free_shipping_threshold'),
+        'taxRate' => (float) config('store.tax_rate')
       ]
     ];
   }

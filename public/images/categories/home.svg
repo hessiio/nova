@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Home</title>
+  <desc id="desc">A filled violet house with a bold roof, glowing windows and a pink door detail.</desc>
+  <defs>
+    <linearGradient id="roof" x1="19" y1="25" x2="105" y2="71" gradientUnits="userSpaceOnUse"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+    <linearGradient id="walls" x1="32" y1="51" x2="99" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#A5B4FC"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="27" r="8" fill="#FBCFE8"/>
+  <path d="M19 58 64 21l45 37-8 10-37-30-37 30-8-10Z" fill="url(#roof)"/>
+  <path d="M31 59 64 32l33 27v43a8 8 0 0 1-8 8H39a8 8 0 0 1-8-8V59Z" fill="url(#walls)"/>
+  <path d="M49 72a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v38H49V72Z" fill="#4F46E5"/>
+  <rect x="38" y="66" width="16" height="16" rx="4" fill="#F8FAFC"/>
+  <rect x="74" y="66" width="16" height="16" rx="4" fill="#F8FAFC"/>
+  <path d="M46 66v16M38 74h16M82 66v16M74 74h16" stroke="#A5B4FC" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="73" cy="91" r="2.5" fill="#EC4899"/>
+  <path d="M23 101c5-7 11-9 17-8" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 100c-2-7-1-12 4-16 4 6 3 11-4 16ZM30 98c1-7 5-11 11-12 0 7-4 11-11 12Z" fill="#A78BFA"/>
+</svg>

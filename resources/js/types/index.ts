@@ -26,6 +26,14 @@ export interface SharedProps {
   };
 }
 
+export interface CategoryTile extends NavCategory {
+  id: number;
+  emoji: string;
+  icons: string[];
+  hue: number;
+  products_count: number;
+}
+
 /** Category as shown in the header/footer navigation. */
 export interface NavCategory {
   slug: string;

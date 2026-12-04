@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Wearables</title>
+  <desc id="desc">A filled smartwatch with a lavender display and a colorful activity pulse.</desc>
+  <defs>
+    <linearGradient id="band" x1="49" y1="8" x2="82" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+    <linearGradient id="case" x1="31" y1="33" x2="99" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#4338CA"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+  </defs>
+  <circle cx="101" cy="28" r="7" fill="#FBCFE8"/>
+  <path d="M48 13a8 8 0 0 1 8-7h16a8 8 0 0 1 8 7l5 28H43l5-28ZM43 87h42l-5 28a8 8 0 0 1-8 7H56a8 8 0 0 1-8-7l-5-28Z" fill="url(#band)"/>
+  <rect x="28" y="32" width="72" height="64" rx="19" fill="url(#case)"/>
+  <rect x="37" y="41" width="54" height="46" rx="12" fill="#F8FAFC"/>
+  <circle cx="64" cy="64" r="15" fill="none" stroke="#C4B5FD" stroke-width="5"/>
+  <path d="M64 49a15 15 0 0 1 14.5 11" fill="none" stroke="#EC4899" stroke-width="5" stroke-linecap="round"/>
+  <path d="M47 70h7l4-8 6 14 5-9h7" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="105" cy="65" r="5" fill="#EC4899"/>
+  <path d="M104 65h2" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="64" cy="17" r="2.3" fill="#C4B5FD"/><circle cx="64" cy="111" r="2.3" fill="#C4B5FD"/>
+</svg>
