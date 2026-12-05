@@ -42,18 +42,18 @@ class ProductFactory extends Factory
 
     public function featured(): static
     {
-        return $this->state(['is_featured', true]);
+        return $this->state(['is_featured' => true]);
     }
 
     public function soldOut(): static
     {
-        return $this->state(['stock', 0]);
+        return $this->state(['stock' => 0]);
     }
 
-    public function onSale(int $precentOff = 25): static
+    public function onSale(int $percentOff = 25): static
     {
         return $this->state(fn(array $attributes) => [
-            'compare_at_cents' => (int) round($attributes['price_cents'] / (1 - $precentOff / 100)),
+            'compare_at_cents' => (int) round($attributes['price_cents'] / (1 - $percentOff / 100)),
         ]);
     }
 }

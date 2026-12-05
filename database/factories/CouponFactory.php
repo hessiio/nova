@@ -36,7 +36,7 @@ class CouponFactory extends Factory
         ]);
     }
 
-    public function incative(): static
+    public function inactive(): static
     {
         return $this->state(['is_active' => false]);
     }

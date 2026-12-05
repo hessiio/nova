@@ -26,7 +26,7 @@ const trust = [
     <meta
       head-key="description"
       name="description"
-      content="Nova is a modern store for thoughfully designed audio, wearables, home and workspace gear."
+      content="Nova is a modern store for thoughtfully designed audio, wearables, home and workspace gear."
     />
   </Head>
 

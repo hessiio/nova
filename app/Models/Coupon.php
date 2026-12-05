@@ -17,9 +17,9 @@ class Coupon extends Model
 
     protected $fillable = ['code', 'type', 'value', 'min_subtotal_cents', 'label', 'is_active'];
 
-    protected function casts()
+    protected function casts(): array
     {
-        return ['is_active', 'boolean'];
+        return ['is_active' => 'boolean'];
     }
 
     public function scopeActive(Builder $query): Builder

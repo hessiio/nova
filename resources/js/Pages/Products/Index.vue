@@ -77,7 +77,7 @@ watch(
   (filters) => {
     if (JSON.stringify(toQuery(filters)) === lastSent) return;
 
-    lastSent = JSON.stringify(filters);
+    lastSent = JSON.stringify(toQuery(filters));
 
     Object.assign(form, filters);
 

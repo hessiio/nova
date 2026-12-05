@@ -1,6 +1,6 @@
 <?php
 
-namespace Test\Unit;
+namespace Tests\Unit;
 
 use App\Support\PricingCalculator;
 use PHPUnit\Framework\TestCase;
@@ -36,7 +36,7 @@ class PricingCalculatorTest extends TestCase
   public function test_shipping_is_free_exactly_at_the_threshold(): void
   {
     $this->assertSame(0, $this->calculator()->calculate(7500)->shipping);
-    $this->assertSame(699, $this->calculator()->calculate(7400)->shipping);
+    $this->assertSame(699, $this->calculator()->calculate(7499)->shipping);
   }
 
   public function test_a_percent_coupon_discounts_the_subtotal_before_tax(): void

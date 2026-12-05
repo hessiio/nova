@@ -17,7 +17,7 @@ const stars = computed(
 </script>
 
 <template>
-  <div class="flex items-center gap-1 5 text-[.8rem] text-muted">
+  <div class="flex items-center gap-1.5 text-[.8rem] text-muted">
     <span
       class="text-[.85rem] tracking-[1px] text-[#f59e0b]"
       aria-hidden="true"

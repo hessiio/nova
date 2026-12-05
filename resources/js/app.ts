@@ -10,7 +10,7 @@ type PageModule = {
   default: DefineComponent & { layout?: Component };
 };
 
-const appName = import.meta.env.VITE_APP_NAME || "nova";
+const appName = import.meta.env.VITE_APP_NAME || "Nova";
 
 createInertiaApp({
   title: (title) =>
