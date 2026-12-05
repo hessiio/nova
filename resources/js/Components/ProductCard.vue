@@ -3,11 +3,14 @@ import FallbackImage from "@/Components/FallbackImage.vue";
 import Price from "@/Components/Price.vue";
 import Rating from "@/Components/Rating.vue";
 import type { Product } from "@/types";
+import { useCart } from "@/composables/useCart";
 import { Link } from "@inertiajs/vue3";
 
 defineProps<{
   product: Product;
 }>();
+
+const cart = useCart();
 </script>
 
 <template>
@@ -54,6 +57,15 @@ defineProps<{
 
       <div class="mt-auto flex items-center justify-between gap-2.5 pt-2.5">
         <Price :product="product" />
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          :disabled="!product.in_stock"
+          @click="cart.add(product)"
+        >
+          {{ product.in_stock ? "Add" : "Sold out" }}
+        </button>
       </div>
     </div>
   </article>

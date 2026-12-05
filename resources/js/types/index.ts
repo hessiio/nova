@@ -16,6 +16,7 @@ export interface User {
 export interface SharedProps {
   auth: { user: User | null };
   navCategories: NavCategory[];
+  cart: CartSummary;
   store: {
     freeShippingThreshold: number;
     taxRate: number;
@@ -72,4 +73,34 @@ export interface ProductFilters {
   max: number;
   rating: boolean;
   sort: ProductSort;
+}
+
+export interface CartLine {
+  id: number;
+  slug: string;
+  name: string;
+  emoji: string;
+  images: string[];
+  hue: number;
+  category: string;
+  unit_price_cents: number;
+  quantity: number;
+  stock: number;
+  total_cents: number;
+}
+
+export interface CartTotals {
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  tax: number;
+  total: number;
+  free_shipping: boolean;
+}
+
+export interface CartSummary {
+  coupon: { code: string; label: string } | null;
+  count: number;
+  lines: CartLine[];
+  totals: CartTotals;
 }

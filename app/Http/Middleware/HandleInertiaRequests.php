@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Cart;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -46,7 +47,8 @@ class HandleInertiaRequests extends Middleware
       'store' => [
         'freeShippingThreshold' => (int) config('store.free_shipping_threshold'),
         'taxRate' => (float) config('store.tax_rate')
-      ]
+      ],
+      'cart' => fn(): array => app(Cart::class)->summary()
     ];
   }
 }

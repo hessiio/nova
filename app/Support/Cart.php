@@ -122,4 +122,40 @@ class Cart
       ->filter()
       ->values();
   }
+
+  /**
+   * Everything the cart drawer and checkout need, as plain data for Vue
+   * (all money in cents).
+   *
+   * @return array<string, mixed>
+   */
+  public function summary(): array
+  {
+    $totals = $this->totals();
+
+    return [
+      'count' => $this->count(),
+      'lines' => $this->lines()->map(fn(CartLine $line): array => [
+        'id' => $line->product->id,
+        'slug' => $line->product->slug,
+        'name' => $line->product->name,
+        'emoji' => $line->product->emoji,
+        'images' => $line->product->images,
+        'hue' => $line->product->hue,
+        'category' => $line->product->category->name,
+        'unit_price_cents' => $line->product->price_cents,
+        'quantity' => $line->quantity,
+        'stock' => $line->product->stock,
+        'total_cents' => $line->total(),
+      ])->all(),
+      'totals' => [
+        'subtotal' => $totals->subtotal,
+        'discount' => $totals->discount,
+        'shipping' => $totals->shipping,
+        'tax' => $totals->tax,
+        'total' => $totals->total,
+        'free_shipping' => $totals->hasFreeShipping(),
+      ]
+    ];
+  }
 }

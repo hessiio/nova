@@ -4,8 +4,10 @@ import Price from "@/Components/Price.vue";
 import ProductCard from "@/Components/ProductCard.vue";
 import Rating from "@/Components/Rating.vue";
 import { formatMoney } from "@/lib/format";
+import { useCart } from "@/composables/useCart";
 import type { Product } from "@/types";
 import { Head, Link, usePage } from "@inertiajs/vue3";
+import { ref } from "vue";
 
 defineProps<{
   product: Product;
@@ -13,6 +15,10 @@ defineProps<{
 }>();
 
 const { store } = usePage().props;
+
+const cart = useCart();
+
+const quantity = ref(1);
 </script>
 
 <template>
@@ -109,6 +115,54 @@ const { store } = usePage().props;
             <span>{{ feature }}</span>
           </li>
         </ul>
+
+        <form
+          class="mt-[26px] flex flex-wrap items-center gap-3"
+          @submit.prevent="cart.add(product, quantity, { openDrawer: true })"
+        >
+          <div
+            class="inline-flex h-12 items-center overflow-hidden rounded-full border border-line bg-surface"
+          >
+            <button
+              type="button"
+              class="grid h-full w-[42px] place-items-center text-[1.1rem] font-semibold text-muted transition hover:bg-soft hover:text-ink disabled:opacity-35"
+              :disabled="quantity <= 1"
+              aria-label="Decrease quantity"
+              @click="quantity = Math.max(1, quantity - 1)"
+            >
+              −
+            </button>
+            <input
+              v-model.number="quantity"
+              type="number"
+              min="1"
+              :max="Math.max(product.stock, 1)"
+              class="h-full w-11 border-0 bg-transparent p-0 text-center font-bold [appearance:textfield] focus:outline-none focus:ring-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              aria-label="Quantity"
+            />
+            <button
+              type="button"
+              class="grid h-full w-[42px] place-items-center text-[1.1rem] font-semibold text-muted transition hover:bg-soft hover:text-ink disabled:opacity-35"
+              :disabled="quantity >= product.stock"
+              aria-label="Increase quantity"
+              @click="quantity = Math.min(product.stock, quantity + 1)"
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg max-sm:flex-1"
+            :disabled="!product.in_stock"
+          >
+            {{
+              product.in_stock
+                ? `Add to cart · ${formatMoney(product.price_cents)}`
+                : "Sold out"
+            }}
+          </button>
+        </form>
 
         <div
           class="mt-7 flex flex-wrap gap-6 border-t border-line pt-6 text-[.82rem] text-muted"
